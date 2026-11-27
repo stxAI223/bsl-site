@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Bob, a free 30-minute look at Select Harvest USA’s spreadsheets | Boundless Stride Labs</title>
+<meta name="description" content="A free 30-minute review of Select Harvest USA’s own data with Vik Doddi.">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="color-scheme" content="light only">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Wave 2 prospect page. Built for a phone held in one hand right after a QR scan:
+   screen 1 says who this is for and asks one question, screen 2 shows one result and the ask,
+   and everything else is short or folded away. Same brand tokens as the wave 1 pages. */
+:root{
+  --teal:#06373C;
+  --teal-2:#0B4A50;
+  --brand-ink:#06373C;
+  --paper:#FFFFFF;
+  --surface:#F2F7F6;
+  --ink:#10211F;
+  --ink-soft:#4A6763;
+  --rule:#C9D3CF;
+  --amber:#9CC0BE;
+  --cell-empty:#E3E9E6;
+  --bubble:#DCEBE8;
+  --font:"IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  box-sizing:border-box;
+  color-scheme:light only;
+  padding-top:env(safe-area-inset-top, 0px);
+  padding-bottom:env(safe-area-inset-bottom, 0px);
+}
+html{scroll-behavior:smooth;scroll-padding-top:12px;}
+*,*::before,*::after{box-sizing:border-box;}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);font-size:1.0625rem;line-height:1.55;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums;}
+h1,h2,h3,p,ul,ol,figure{margin:0;}
+h1,h2,h3{text-wrap:balance;letter-spacing:-0.015em;color:var(--brand-ink);}
+p{text-wrap:pretty;}
+a{color:inherit;}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #5FA3A0;outline-offset:3px;border-radius:4px;}
+img{max-width:100%;}
+[hidden]{display:none !important;}
+.wrap{width:100%;max-width:36rem;margin:0 auto;padding-left:max(1.25rem, env(safe-area-inset-left, 0px));padding-right:max(1.25rem, env(safe-area-inset-right, 0px));}
+
+.top{border-bottom:1px solid var(--rule);}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:52px;}
+.mini{display:inline-flex;align-items:center;min-height:36px;padding:0.3rem 0.85rem;border-radius:6px;font-weight:600;font-size:0.92rem;text-decoration:none;color:var(--brand-ink);box-shadow:inset 0 0 0 1.5px var(--brand-ink);white-space:nowrap;}
+.brand{font-weight:600;font-size:0.98rem;text-decoration:none;color:var(--brand-ink);letter-spacing:-0.01em;}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0.8rem 1.25rem;border-radius:6px;font-family:var(--font);font-weight:600;font-size:1.02rem;text-decoration:none;white-space:nowrap;border:0;cursor:pointer;}
+.btn-main{background:var(--teal);color:#FFFFFF;}
+.btn-main:hover{background:var(--teal-2);}
+.btn-line{background:var(--paper);color:var(--brand-ink);box-shadow:inset 0 0 0 1.5px var(--brand-ink);}
+.btn-line:hover{background:var(--surface);}
+.btn .num{display:none;margin-left:0.3em;}
+@media (min-width:761px){.btn .num{display:inline;}}
+
+/* 1. who this is for, and one question */
+.hook{padding:1.5rem 0 2rem;}
+.from{display:flex;align-items:center;gap:0.75rem;}
+.from img{flex:none;width:48px;height:48px;border-radius:50%;object-fit:cover;display:block;}
+.from p{font-size:0.92rem;line-height:1.35;color:var(--ink-soft);}
+.from b{color:var(--ink);font-weight:600;}
+.greet{margin-top:1.1rem;font-size:1.06rem;line-height:1.5;color:var(--ink-soft);}
+.greet .card-line{color:var(--ink);font-weight:500;}
+h1{margin-top:0.9rem;font-size:clamp(1.85rem, 5.2vw + 0.6rem, 2.9rem);line-height:1.08;font-weight:700;}
+.lede{margin-top:0.85rem;font-size:1.06rem;}
+.ask{margin-top:1.6rem;padding-top:1.35rem;border-top:1px solid var(--rule);}
+.ask h2{font-size:1.25rem;line-height:1.25;font-weight:700;}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:0.6rem;margin-top:0.85rem;}
+.chip{min-height:56px;padding:0.6rem 0.75rem;border-radius:6px;border:0;background:var(--paper);color:var(--brand-ink);box-shadow:inset 0 0 0 1.5px var(--brand-ink);font-family:var(--font);font-size:1.04rem;font-weight:600;cursor:pointer;}
+.chip:hover{background:var(--surface);}
+.chip[aria-pressed="true"]{background:var(--teal);color:#FFFFFF;}
+
+/* 2. one result, then the ask */
+.result{background:var(--surface);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:2rem 0 2.25rem;}
+.result h2{font-size:1.4rem;line-height:1.2;font-weight:700;}
+.result .bridge{margin-top:0.3rem;color:var(--ink-soft);}
+.numbers{display:flex;align-items:baseline;gap:0.9rem;margin-top:1.1rem;}
+.numbers b{font-size:clamp(3.6rem, 14vw, 5rem);line-height:1;font-weight:700;letter-spacing:-0.03em;color:var(--ink);}
+.numbers .to{font-size:1.5rem;color:var(--ink-soft);font-weight:500;}
+.numbers b.after{color:var(--brand-ink);}
+.unit{margin-top:0.3rem;color:var(--ink-soft);}
+.week{display:grid;grid-template-columns:repeat(15,1fr);gap:4px;max-width:22rem;margin-top:1rem;}
+.hr{aspect-ratio:1;border-radius:2px;background:var(--amber);transition:background-color .5s ease;}
+.week.done .hr:not(.keep){background:var(--cell-empty);}
+.hr.keep{background:var(--teal-2);}
+.story{margin-top:1rem;}
+.one{margin-top:0.5rem;font-weight:600;color:var(--brand-ink);}
+.send{margin-top:1.75rem;padding-top:1.5rem;border-top:1px solid var(--rule);}
+.send h3{font-size:1.2rem;line-height:1.25;font-weight:700;}
+.bubble{margin:0.9rem 0 0 auto;width:fit-content;max-width:21rem;padding:0.75rem 1rem;border-radius:18px 18px 4px 18px;background:var(--bubble);color:var(--ink);font-size:1.02rem;line-height:1.4;}
+.send .btn{width:100%;margin-top:0.9rem;}
+.send .or{margin-top:0.6rem;font-size:0.95rem;color:var(--ink-soft);text-align:center;}
+
+/* booking, always on the page under the text-me ask; the calendar loads as it nears the screen */
+.book{padding:2rem 0;border-bottom:1px solid var(--rule);}
+.book h2{font-size:1.4rem;line-height:1.2;font-weight:700;}
+.book p{margin-top:0.5rem;color:var(--ink-soft);}
+.cal{display:block;width:100%;height:760px;margin-top:1rem;background:#FFFFFF;border:1px solid var(--rule);border-radius:6px;}
+.cal-alt{font-size:0.92rem;}
+.cal-alt a{color:var(--brand-ink);font-weight:600;}
+
+/* 3. the short rest */
+.sec{padding:2.25rem 0;}
+.sec + .sec{border-top:1px solid var(--rule);}
+.sec h2{font-size:1.4rem;line-height:1.2;font-weight:700;}
+.steps{list-style:none;padding:0;margin-top:1rem;counter-reset:step;display:grid;gap:1rem;}
+.steps li{counter-increment:step;display:grid;grid-template-columns:2rem 1fr;column-gap:0.75rem;align-items:start;}
+.steps li::before{content:counter(step);grid-row:1 / span 2;font-size:1.5rem;font-weight:700;line-height:1.15;color:var(--brand-ink);}
+.steps h3{font-size:1.06rem;line-height:1.3;font-weight:600;color:var(--ink);}
+.steps p{grid-column:2;color:var(--ink-soft);font-size:1rem;}
+.about-head{display:flex;align-items:center;gap:0.9rem;}
+.about-head img{flex:none;width:64px;height:64px;border-radius:50%;object-fit:cover;display:block;}
+.about-head h2{font-size:1.25rem;}
+.about-head p{color:var(--ink-soft);font-size:0.95rem;}
+.about > p{margin-top:0.9rem;}
+details.more{margin-top:1.25rem;border:1px solid var(--rule);border-radius:6px;}
+details.more summary{cursor:pointer;padding:0.9rem 1rem;font-weight:600;color:var(--brand-ink);list-style-position:inside;}
+details.more .inner{padding:0 1rem 1.1rem;}
+details.more .inner > * + *{margin-top:0.85rem;}
+details.more h3{font-size:1.08rem;line-height:1.3;font-weight:600;margin-top:1.25rem !important;}
+details.more .pull{padding:0.8rem 1rem;background:var(--surface);border-left:3px solid var(--brand-ink);font-weight:500;}
+details.more ul{padding-left:1.15rem;}
+details.more li + li{margin-top:0.4rem;}
+.pass{color:var(--ink-soft);}
+.pass button{margin-top:0.9rem;}
+.pass .copied{margin-left:0.75rem;font-size:0.92rem;color:var(--brand-ink);font-weight:600;}
+
+footer{padding:1.75rem 0 calc(2rem + 84px);font-size:0.92rem;color:var(--ink-soft);border-top:1px solid var(--rule);}
+footer b{color:var(--ink);font-weight:600;}
+footer a{text-decoration-color:var(--rule);text-underline-offset:3px;}
+.sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:30;display:none;grid-template-columns:1fr 1fr;gap:0.6rem;padding:0.6rem max(1rem, env(safe-area-inset-right, 0px)) calc(0.6rem + env(safe-area-inset-bottom, 0px)) max(1rem, env(safe-area-inset-left, 0px));background:rgba(255,255,255,0.96);border-top:1px solid var(--rule);backdrop-filter:saturate(180%) blur(8px);-webkit-backdrop-filter:saturate(180%) blur(8px);}
+.sticky-cta .btn{width:100%;min-height:48px;}
+@media (max-width:760px){.sticky-cta{display:grid;}}
+@media (min-width:761px){footer{padding-bottom:2rem;}.hook{padding-top:2.5rem;}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}.hr{transition:none;}}
+</style>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Boundless Stride Labs">
+<meta property="og:title" content="Bob, a free 30-minute look at Select Harvest USA’s spreadsheets | Boundless Stride Labs">
+<meta property="og:description" content="A free 30-minute review of Select Harvest USA’s own data with Vik Doddi.">
+<meta property="og:url" content="https://www.boundlessstridelabs.com/select-harvest">
+<meta property="og:image" content="https://www.boundlessstridelabs.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A free review of your team’s spreadsheets, Vik Doddi, Boundless Stride Labs">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Bob, a free 30-minute look at Select Harvest USA’s spreadsheets | Boundless Stride Labs">
+<meta name="twitter:description" content="A free 30-minute review of Select Harvest USA’s own data with Vik Doddi.">
+<meta name="twitter:image" content="https://www.boundlessstridelabs.com/og.png">
+</head>
+<body data-first="Bob" data-company="Select Harvest USA">
+
+<header class="top">
+  <div class="wrap"><a class="brand" href="https://boundlessstride.com/">Boundless Stride Labs</a><a class="mini sms" href="sms:+15128278453?&body=Hi%20Vik%2C%20it%27s%20Bob%20at%20Select%20Harvest%20USA.%20Got%20your%20box.">Text Vik</a></div>
+</header>
+
+<main>
+  <section class="hook">
+    <div class="wrap">
+      <div class="from">
+        <img src="/vik.jpg" alt="" width="48" height="48">
+        <p><b>Vik Doddi</b><br>Boundless Stride Labs, Austin</p>
+      </div>
+      <p class="greet">Bob, hope the simmer shot made it to your desk. <span class="card-line">Almonds from orchard to shelf, all under one company! That’s a lot of moving parts.</span></p>
+      <h1>A free 30-minute look at Select Harvest USA’s spreadsheets.</h1>
+      <p class="lede">I’ll show you where hours and margin are leaking, and you keep what I find.</p>
+      <div class="ask" id="ask" role="group" aria-labelledby="ask-q">
+        <h2 id="ask-q">Where should I look first?</h2>
+        <div class="chips">
+          <button type="button" class="chip" data-answer="planning" aria-pressed="false">Planning</button>
+          <button type="button" class="chip" data-answer="scheduling" aria-pressed="false">Scheduling</button>
+          <button type="button" class="chip" data-answer="reporting" aria-pressed="false">Reporting</button>
+          <button type="button" class="chip" data-answer="unsure" aria-pressed="false">Not sure yet</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="result" id="result">
+    <div class="wrap">
+      <h2 id="result-h" aria-live="polite">Here’s one I fixed.</h2>
+      <div class="numbers" role="img" aria-label="30 hours to 2 hours"><b>30</b><span class="to">to</span><b class="after">2</b></div>
+      <p class="unit">hours of planning every week</p>
+      <div class="week" id="week" aria-hidden="true"><span class="hr keep"></span><span class="hr keep"></span><span class="hr"></span><span class="hr"></span><span class="hr"></span><span class="hr"></span><span class="hr"></span><span class="hr"></span><span class="hr"></span><span class="hr"></span><span class="hr"></span><span class="hr"></span><span class="hr"></span><span class="hr"></span><span class="hr"></span><span class="hr"></span><span class="hr"></span><span class="hr"></span><span class="hr"></span><span class="hr"></span><span class="hr"></span><span class="hr"></span><span class="hr"></span><span class="hr"></span><span class="hr"></span><span class="hr"></span><span class="hr"></span><span class="hr"></span><span class="hr"></span><span class="hr"></span></div>
+      <p class="story">A food operation I worked with was spending 30 hours every week on planning. I traced where the work was going, redesigned the process and the system behind it, and now it takes 2.</p>
+      <p class="one">And that was just one single operation.</p>
+
+      <div class="send" id="send">
+        <h3>Text me and I’ll set up the 30 minutes.</h3>
+        <p class="bubble" id="bubble">Hi Vik, it’s Bob at Select Harvest USA. Got your box.</p>
+        <a class="btn btn-main sms" href="sms:+15128278453?&body=Hi%20Vik%2C%20it%27s%20Bob%20at%20Select%20Harvest%20USA.%20Got%20your%20box.">Text Vik<span class="num">at (512) 827-8453</span></a>
+        <p class="or">Opens your messages with that text ready to send.</p>
+        <a class="btn btn-line open-cal" href="https://cal.com/vdoddi/30min">Or pick a time</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="book" id="book">
+    <div class="wrap">
+      <h2>Or grab a time right here, Bob</h2>
+      <p>Pick any open 30 minutes. Bring nothing. I’ll ask for the spreadsheets after we talk.</p>
+      <iframe class="cal" id="cal" title="Book the free review with Vik Doddi" src="https://cal.com/vdoddi/30min" loading="lazy"></iframe>
+      <p class="cal-alt">Calendar not showing? <a href="https://cal.com/vdoddi/30min" target="_blank" rel="noopener">Open it in a new tab</a>.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="how">
+    <div class="wrap">
+      <h2>How the 30 minutes works</h2>
+      <ol class="steps">
+        <li>
+          <h3>Send the spreadsheets</h3>
+          <p>Whatever your team reconciles by hand today, as it is. Happy to sign an NDA first.</p>
+        </li>
+        <li>
+          <h3>Get your free review</h3>
+          <p>30 minutes on a call. I show you where the hours and margin are leaking, using Select Harvest USA’s own data.</p>
+        </li>
+        <li>
+          <h3>Decide what to do</h3>
+          <p>If it’s worth fixing, we scope it together. If it isn’t, you keep what I found.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec" id="about">
+    <div class="wrap about">
+      <div class="about-head">
+        <img src="/vik.jpg" alt="Vik Doddi" width="64" height="64">
+        <div>
+          <h2>Vik Doddi</h2>
+          <p>Founder, Boundless Stride Labs, Austin</p>
+        </div>
+      </div>
+      <p>I’m who founders call when the numbers don’t add up and nobody can say why. I go into the business, trace where hours and margin leak between how it actually runs and what the P&amp;L shows, then redesign the process so it stops.</p>
+      <p>I’ve spent 25+ years doing this, with a background in applied statistics and operations research, across food manufacturing, consumer and subscription brands, and oilfield services.</p>
+      <details class="more">
+        <summary>Read my full note on the “Spreadsheet Blackhole Syndrome”</summary>
+        <div class="inner">
+          <p>In my 25+ years of experience, I have witnessed what can be one of the biggest sinkholes of time and money to an organization: operational over-reliance on spreadsheet solutions.</p>
+          <p class="pull">It works roughly 70% of the time, but when it fails (not if), it drags entire teams, processes, production, and downstream activities down to a halt.</p>
+          <p>Borrowing time from the future is detrimental in so many ways that even black holes are unwilling to do it, and yet growing businesses silently accept it as a rite of passage. Believe me, it does not get better. Spreadsheets grow in complexity, and over time give birth to the one hero that the company leans on to keep that monster alive.</p>
+          <h3>The usual signs</h3>
+          <ul>
+            <li>Month-end means days of pulling spreadsheets together by hand.</li>
+            <li>Each site or channel reports a different number for the same thing.</li>
+            <li>The forecast lives in one person’s spreadsheet, and everyone hopes it’s right.</li>
+            <li>One “hero” keeps the main spreadsheet alive, and things stall when they’re out.</li>
+            <li>Shipping, 3PL, or labor costs keep creeping up and nobody can say where.</li>
+            <li>You’re about to hire a demand planner or an FP&amp;A person to sort it out.</li>
+          </ul>
+          <h3>Two more I’ve worked on</h3>
+          <p><b>A DTC brand losing margin it couldn’t see.</b> Shipping and 3PL costs were eating into every order. Tracing them by channel showed where the margin was going.</p>
+          <p><b>A multi-site operator with no single number.</b> Every location reported differently. Now they all report the same number, the same way.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="sec" id="pass">
+    <div class="wrap pass">
+      <p>Not the right person for this? Send this page to whoever keeps the weekly numbers alive at Select Harvest USA.</p>
+      <button type="button" class="btn btn-line" id="share">Forward this page</button><span class="copied" id="copied" role="status"></span>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>Vik Doddi</b><br>Boundless Stride Labs, Austin, Texas<br><a class="sms" href="sms:+15128278453?&body=Hi%20Vik%2C%20it%27s%20Bob%20at%20Select%20Harvest%20USA.%20Got%20your%20box.">(512) 827-8453</a> · <a href="mailto:vik@boundlessstride.com">vik@boundlessstride.com</a> · <a href="https://boundlessstride.com/">boundlessstride.com</a></p>
+  </div>
+</footer>
+
+<div class="sticky-cta" id="sticky">
+  <a class="btn btn-main sms" href="sms:+15128278453?&body=Hi%20Vik%2C%20it%27s%20Bob%20at%20Select%20Harvest%20USA.%20Got%20your%20box.">Text Vik</a>
+  <a class="btn btn-line open-cal" href="https://cal.com/vdoddi/30min">Pick a time</a>
+</div>
+
+<script>
+(function(){
+  var body = document.body;
+  var first = body.getAttribute('data-first'), company = body.getAttribute('data-company');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var HEAD = { planning: 'Planning it is. Here’s one I fixed.', scheduling: 'Scheduling, got it. Here’s the kind of fix I mean.', reporting: 'Reporting, got it. Here’s the kind of fix I mean.', unsure: 'Fair enough. That’s what the 30 minutes is for.' };
+  var EXTRA = { planning: ' Start with planning.', scheduling: ' Start with scheduling.', reporting: ' Start with reporting.', unsure: ' Not sure where the hours go yet.' };
+
+  // The text that opens in the visitor's messages app. A tapped answer is added to it.
+  function setMessage(answer){
+    var text = "Hi Vik, it's " + first + ' at ' + company + '. Got your box.' + (answer ? EXTRA[answer] : '');
+    var href = 'sms:+15128278453?&body=' + encodeURIComponent(text);
+    var links = document.querySelectorAll('a.sms');
+    for (var i = 0; i < links.length; i++) links[i].setAttribute('href', href);
+    document.getElementById('bubble').textContent = text.replace("it's", 'it’s');
+  }
+
+  var chips = document.querySelectorAll('.chip');
+  for (var c = 0; c < chips.length; c++) chips[c].addEventListener('click', function(){
+    var answer = this.getAttribute('data-answer');
+    for (var k = 0; k < chips.length; k++) chips[k].setAttribute('aria-pressed', chips[k] === this ? 'true' : 'false');
+    document.getElementById('result-h').textContent = HEAD[answer];
+    setMessage(answer);
+    if (window.va) window.va('event', { name: 'look_first', data: { answer: answer } });
+    document.getElementById('result').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  });
+
+  // 28 of the 30 weekly hours clear once the squares scroll into view.
+  var week = document.getElementById('week');
+  function clear(){
+    if (!reduce) { var cells = week.querySelectorAll('.hr:not(.keep)'); for (var i = 0; i < cells.length; i++) cells[i].style.transitionDelay = (i * 30) + 'ms'; }
+    week.classList.add('done');
+  }
+  var sticky = document.getElementById('sticky'), send = document.getElementById('send'), book = document.getElementById('book'), ask = document.getElementById('ask');
+  sticky.style.display = 'none';
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){ entries.forEach(function(e){ if (e.isIntersecting) { setTimeout(clear, 300); io.disconnect(); } }); }, { threshold: 0.6 });
+    io.observe(week);
+    // The fixed buttons step aside while the main ask or the calendar is on screen.
+    var onScreen = {};
+    var io2 = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ onScreen[e.target.id] = e.isIntersecting; });
+      sticky.style.display = (onScreen.ask || onScreen.send || onScreen.book) ? 'none' : '';
+    }, { threshold: 0.25 });
+    io2.observe(ask); io2.observe(send); io2.observe(book);
+  } else { clear(); sticky.style.display = ''; }
+
+  // The buttons that say pick a time jump down to the calendar.
+  var opens = document.querySelectorAll('.open-cal');
+  for (var o = 0; o < opens.length; o++) opens[o].addEventListener('click', function(ev){
+    ev.preventDefault();
+    if (window.va) window.va('event', { name: 'open_calendar' });
+    book.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  });
+
+  // Forward: the phone's share sheet where there is one, otherwise the link is copied.
+  var share = document.getElementById('share'), copied = document.getElementById('copied');
+  share.addEventListener('click', function(){
+    var data = { title: document.title, text: 'Vik Doddi at Boundless Stride Labs offered ' + company + ' a free 30-minute review of our spreadsheets. Worth a look?', url: location.href };
+    function fallback(){
+      function done(){ copied.textContent = 'Link copied'; setTimeout(function(){ copied.textContent = ''; }, 2500); }
+      try { navigator.clipboard.writeText(location.href).then(done, function(){ copied.textContent = location.href; }); }
+      catch (e) { copied.textContent = location.href; }
+    }
+    if (navigator.share) { navigator.share(data).catch(function(err){ if (err && err.name !== 'AbortError') fallback(); }); }
+    else fallback();
+  });
+})();
+</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
